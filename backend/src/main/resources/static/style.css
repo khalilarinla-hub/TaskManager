@@ -1,0 +1,4 @@
+body { font-family: sans-serif; margin: 2rem; }
+input, button { padding: 0.5rem; margin: 0.3rem; }
+.task { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.done { text-decoration: line-through; color: gray; }

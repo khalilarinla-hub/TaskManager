@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1>Task Manager</h1>
+
+<div>
+    <input id="title" placeholder="Title" />
+    <input id="description" placeholder="Description" />
+    <button onclick="addTask()">Add Task</button>
+</div>
+
+<div id="tasks"></div>
+
+<div>
+    <ul>
+        <li th:each="task : ${tasks}" th:text="${task.title}"></li>
+    </ul>
+</div>
+
+<script th:src="@{/script.js}"></script>
+</body>
+</html>

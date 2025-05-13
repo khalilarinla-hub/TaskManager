@@ -1,0 +1,32 @@
+### Get all tasks
+GET http://localhost:8080/api/tasks
+Accept: application/json
+
+###
+
+### Create a new task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish project",
+  "description": "Complete the backend task manager API",
+  "completed": false
+}
+
+###
+
+### Update a task
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Finish project - updated",
+  "description": "Backend should be complete",
+  "completed": true
+}
+
+###
+
+### Delete a task
+DELETE http://localhost:8080/api/tasks/1
