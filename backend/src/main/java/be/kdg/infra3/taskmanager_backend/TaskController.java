@@ -27,7 +27,7 @@ public class TaskController {
             return service.create(task);
         }
 
-        @PatchMapping("/{id}")
+        @PutMapping("/{id}")
         public ResponseEntity<Task> update(@PathVariable Long id, @RequestBody Task task) {
             return service.update(id, task)
                     .map(ResponseEntity::ok)
