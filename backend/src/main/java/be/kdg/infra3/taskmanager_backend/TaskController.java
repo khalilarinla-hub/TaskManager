@@ -27,7 +27,7 @@ public class TaskController {
             return service.create(task);
         }
 
-        @PutMapping("/{id}")
+        @PatchMapping("/{id}")
         public ResponseEntity<Task> update(@PathVariable Long id, @RequestBody Task task) {
             return service.update(id, task)
                     .map(ResponseEntity::ok)
@@ -39,6 +39,14 @@ public class TaskController {
             service.delete(id);
             return ResponseEntity.noContent().build();
         }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Task> toggleCompleted(@PathVariable Long id, @RequestBody Task update) {
+        return service.toggleCompleted(id, update.isCompleted())
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
 
 
 }

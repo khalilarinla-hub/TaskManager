@@ -33,4 +33,13 @@ public class TaskService {
     public void delete(Long id) {
         repository.deleteById(id);
     }
+
+
+    public Optional<Task> toggleCompleted(Long id, boolean completed) {
+        return repository.findById(id).map(task -> {
+            task.setCompleted(completed);
+            return repository.save(task);
+        });
+    }
+
 }

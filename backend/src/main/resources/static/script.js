@@ -32,21 +32,14 @@ async function addTask() {
 }
 
 async function toggle(id, completed) {
-    const res = await fetch(`${API}/${id}`);
-    const task = await res.json();
-
     await fetch(`${API}/${id}`, {
-        method: 'PUT',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            title: task.title,
-            description: task.description,
-            completed: !completed
-        })
+        body: JSON.stringify({ completed: !completed })
     });
-
     fetchTasks();
 }
+
 
 async function remove(id) {
     await fetch(`${API}/${id}`, { method: 'DELETE' });
